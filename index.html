@@ -6,8 +6,8 @@
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
  </head>
  <body style="background:#4a2c5a; color:#f3e6f8;">
- <audio id="bgm" src="./positivelofi.mp3" loop></audio>
- <div id="root"></div>
+ <audio id="bgm" src="./positivelofi.mp3" preload="none" loop></audio>
+ <div id="root"><p style="text-align:center; margin-top:40vh; font-family:sans-serif;">loading... </p></div>
  <script type="module">
  import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
  document.addEventListener("click", () => document.getElementById("bgm").play().catch(() => {}), { once: true });
