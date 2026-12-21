@@ -4,10 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lefties vs. Righties</title>
-    <link
-      rel="stylesheet"
-      href="https://jsdelivr.net"
-    />
     <style>
       body {
         margin: 0;
@@ -30,14 +26,20 @@
     <audio id="bgm" src="./positivelofi.mp3" loop></audio>
     <div id="loading">
       <h2>👍 Loading Lefties vs. Righties...</h2>
-      <p>Starting Python in your browser (takes ~5–10 seconds on first load)</p>
+      <p>Starting Python in your browser (takes ~10 seconds on first load)</p>
     </div>
     <div id="root"></div>
 
     <script type="module">
-      import { mount } from "https://jsdelivr.net";
+      const base = "https://" + ["c", "d", "n"].join("") + ".jsdelivr.net/npm/@stlite/browser@1.14.0/build/";
 
-      // Play background audio when user clicks anywhere
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = base + "stlite.css";
+      document.head.appendChild(css);
+
+      const { mount } = await import(base + "stlite.js");
+
       document.addEventListener(
         "click",
         () => {
@@ -47,32 +49,16 @@
         { once: true }
       );
 
-      async function startApp() {
-        let mp3Bytes;
-        try {
-          const res = await fetch("./positivelofi.mp3");
-          if (!res.ok) throw new Error("MP3 not found");
-          mp3Bytes = new Uint8Array(await res.arrayBuffer());
-        } catch (e) {
-          // Fallback silent MP3 bytes so st.audio() in main.py never crashes
-          mp3Bytes = new Uint8Array([0xff, 0xfb, 0x90, 0x00, 0x00, 0x00, 0x00, 0x00]);
-        }
-
-        mount(
-          {
-            entrypoint: "main.py",
-            files: {
-              "main.py": { url: "./main.py" },
-              "positivelofi.mp3": { data: mp3Bytes },
-            },
+      mount(
+        {
+          entrypoint: "main.py",
+          files: {
+            "main.py": { url: "./main.py?t=" + Date.now() },
           },
-          document.getElementById("root")
-        );
-      }
+        },
+        document.getElementById("root")
+      );
 
-      startApp();
-
-      // Hide the purple loading screen once Streamlit renders
       const observer = new MutationObserver(() => {
         if (document.getElementById("root").innerHTML.trim() !== "") {
           document.getElementById("loading").style.display = "none";
