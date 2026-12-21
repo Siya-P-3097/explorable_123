@@ -161,7 +161,7 @@ elif st.session_state.stage == 5:
     st.subheader("left hand vs. right hand speed test")
     st.write("even if you're cross dominant, one hand usually has better control on a mouse or trackpad. test both hands by clicking the target 8 times as fast as you can.")
 
-    if "r_count" not in st.session_state:
+if "r_count" not in st.session_state:
     st.session_state.r_count = 0
 if "r_start" not in st.session_state:
     st.session_state.r_start = 0.0
