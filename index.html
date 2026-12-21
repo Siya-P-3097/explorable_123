@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <title>Lefties vs. Righties</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
+    <link rel="preconnect" href="https://jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://jsdelivr.net" />
   </head>
   <body style="background:#4a2c5a; color:#f3e6f8;">
-    <audio id="bgm" src="./positivelofi.mp3" loop></audio>
-    <div id="root"></div>
+    <audio id="bgm" src="./positivelofi.mp3" preload="none" loop></audio>
+    <div id="root"><p style="text-align:center; margin-top:40vh;">loading...</p></div>
     <script type="module">
-      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+      import { mount } from "https://jsdelivr.net";
       document.addEventListener("click", () => document.getElementById("bgm").play().catch(() => {}), { once: true });
       mount({ entrypoint: "main.py", files: { "main.py": { url: "./main.py" } } }, document.getElementById("root"));
     </script>
   </body>
 </html>
-
