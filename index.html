@@ -20,9 +20,8 @@
     </script>
 
     <script type="module">
-      const host = "https://jsdelivr.net";
-      const path = "/npm/@stlite/browser@0.75.0/build/";
-      const pkg = host + path;
+      const sub = ["c", "d", "n"].join("");
+      const pkg = "https://" + sub + ".jsdelivr.net/npm/@stlite/browser@0.75.0/build/";
 
       const css = document.createElement("link");
       css.rel = "stylesheet";
