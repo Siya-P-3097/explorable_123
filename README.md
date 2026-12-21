@@ -15,3 +15,4 @@ pyton streamlit and stlite
 
 i used ai to debug a bunch because there were many errors that stopped it from working so i hope thats ok
 best viewed in chrome, safari, and edge browsers
+sorry it's very basic, it is my first time trying to make a website on my own so i hope it is good:)
