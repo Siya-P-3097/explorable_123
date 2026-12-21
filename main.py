@@ -160,22 +160,14 @@ elif st.session_state.stage == 5:
     st.subheader("left hand vs. right hand speed test")
     st.write("even if you're cross dominant, one hand usually has better control on a mouse or trackpad. test both hands by clicking the target 8 times as fast as you can.")
 
-if "r_count" not in st.session_state:
-    st.session_state.r_count = 0
-if "r_start" not in st.session_state:
-    st.session_state.r_start = 0.0
-if "r_time" not in st.session_state:
-    st.session_state.r_time = None
+    st.session_state.setdefault("r_count", 0)
+    st.session_state.setdefault("r_start", 0.0)
+    st.session_state.setdefault("r_time", None)
+    st.session_state.setdefault("l_count", 0)
+    st.session_state.setdefault("l_start", 0.0)
+    st.session_state.setdefault("l_time", None)
+    st.session_state.setdefault("target_pos", 1)
 
-if "l_count" not in st.session_state:
-    st.session_state.l_count = 0
-if "l_start" not in st.session_state:
-    st.session_state.l_start = 0.0
-if "l_time" not in st.session_state:
-    st.session_state.l_time = None
-
-if "target_pos" not in st.session_state:
-    st.session_state.target_pos = 1
 
     test_hand = st.radio("which hand are you testing right now:", ["right hand", "left hand"], horizontal=True)
     st.divider()
