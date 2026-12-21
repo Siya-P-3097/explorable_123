@@ -221,12 +221,10 @@ elif st.session_state.stage == 5:
             st.rerun()
 
 #stage 6
-# stage 6
 elif st.session_state.stage == 6:
     st.subheader("build your desk setup")
     st.write("pick which version of each item you use every day and see how comfortable your setup actually is")
 
-    # see which hand they mostly use from stage 2
     if st.session_state.get("left_pct", 0) > 50:
         mainhand = "lefty"
     else:
@@ -273,7 +271,6 @@ elif st.session_state.stage == 6:
         if st.button("finish-->✨"):
             st.session_state.stage = 7
             st.rerun()
-
     
 # stage 7 (ending summary)
 elif st.session_state.stage == 7:
