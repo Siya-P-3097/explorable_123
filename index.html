@@ -26,46 +26,57 @@
     <audio id="bgm" src="./positivelofi.mp3" loop></audio>
     <div id="loading">
       <h2>👍 Loading Lefties vs. Righties...</h2>
-      <p>Starting Python in your browser (takes ~10 seconds on first load)</p>
+      <p id="status">Downloading Python runtime...</p>
     </div>
     <div id="root"></div>
 
     <script type="module">
-      const base = "https://" + ["c", "d", "n"].join("") + ".jsdelivr.net/npm/@stlite/browser@1.14.0/build/";
+      const status = document.getElementById("status");
+      try {
+        const base = "https://" + ["c", "d", "n"].join("") + ".jsdelivr.net/npm/@stlite/browser@1.14.0/build/";
 
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = base + "stlite.css";
-      document.head.appendChild(css);
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = base + "stlite.css";
+        document.head.appendChild(css);
 
-      const { mount } = await import(base + "stlite.js");
+        const { mount } = await import(base + "stlite.js");
 
-      document.addEventListener(
-        "click",
-        () => {
-          const audio = document.getElementById("bgm");
-          if (audio && audio.paused) audio.play().catch(() => {});
-        },
-        { once: true }
-      );
-
-      mount(
-        {
-          entrypoint: "main.py",
-          files: {
-            "main.py": { url: "./main.py?t=" + Date.now() },
+        document.addEventListener(
+          "click",
+          () => {
+            const audio = document.getElementById("bgm");
+            if (audio && audio.paused) audio.play().catch(() => {});
           },
-        },
-        document.getElementById("root")
-      );
+          { once: true }
+        );
 
-      const observer = new MutationObserver(() => {
-        if (document.getElementById("root").innerHTML.trim() !== "") {
-          document.getElementById("loading").style.display = "none";
-          observer.disconnect();
-        }
-      });
-      observer.observe(document.getElementById("root"), { childList: true });
+        status.textContent = "Fetching main.py...";
+        const res = await fetch("./main.py?nocache=" + Date.now());
+        if (!res.ok) throw new Error("Could not load main.py (HTTP " + res.status + ")");
+        const pyCode = await res.text();
+
+        status.textContent = "Starting Streamlit...";
+        mount(
+          {
+            entrypoint: "main.py",
+            files: {
+              "main.py": pyCode,
+            },
+          },
+          document.getElementById("root")
+        );
+
+        const observer = new MutationObserver(() => {
+          if (document.getElementById("root").innerHTML.trim() !== "") {
+            document.getElementById("loading").style.display = "none";
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.getElementById("root"), { childList: true });
+      } catch (err) {
+        status.innerHTML = "<strong>Error:</strong> " + err.message;
+      }
     </script>
   </body>
 </html>
