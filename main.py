@@ -115,7 +115,7 @@ elif st.session_state.stage == 3:
 elif st.session_state.stage == 4:
     st.subheader("why haven't lefties disappeared? ")
     st.write("if being left handed is annoying in daily life, why are 10% of people still lefties after thousands of years?")
-    st.write("scientists call it the **fighting hypothesis**: in 1v1 sports like boxing, fencing, tennis, and baseball, righties barely ever practice against lefties. meanwhile lefties practice against righties 90% of the time—so lefties get a massive surprise advantage.")
+    st.write("scientists call it the **fighting hypothesis**: in 1v1 sports like boxing, fencing, tennis, and baseball, righties barely ever practice against lefties. meanwhile lefties practice against righties 90% of the time,so lefties get a massive surprise advantage.")
 
     st.divider()
     lefty = st.slider("change the % of lefties in a sport:", min_value=5, max_value=50, value=10, step=5)
