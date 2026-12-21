@@ -226,16 +226,16 @@ elif st.session_state.stage == 6:
     st.write("pick which version of each item you use every day and see how comfortable your setup actually is")
 
     if st.session_state.get("left_pct", 0) > 50:
-        mainhand = "lefty"
+        mainhand = "left handed"
     else:
-        mainhand = "righty"
+        mainhand = "right handed"
 
     st.write(f"testing setup for a **{mainhand}** user:")
 
-    item1 = st.radio("scissors:", ["righty", "lefty"], horizontal=True)
-    item2 = st.radio("computer mouse:", ["righty", "lefty"], horizontal=True)
-    item3 = st.radio("spiral notebook:", ["righty", "lefty"], horizontal=True)
-    item4 = st.radio("measuring cup / mug:", ["righty", "lefty"], horizontal=True)
+    item1 = st.radio("scissors:", ["right", "left"], horizontal=True)
+    item2 = st.radio("computer mouse:", ["right", "left"], horizontal=True)
+    item3 = st.radio("spiral notebook:", ["right", "left"], horizontal=True)
+    item4 = st.radio("measuring cup / mug:", ["right", "left"], horizontal=True)
 
     items = [item1, item2, item3, item4]
     matches = items.count(mainhand)
@@ -248,18 +248,18 @@ elif st.session_state.stage == 6:
 
 
     if item1 != mainhand:
-        st.write("- **scissors:** YOUR REACTION HERE")
+        st.write("- **scissors:** you might want to switch that up, the blades wont be as effective")
     if item2 != mainhand:
-        st.write("- **mouse:** YOUR REACTION HERE")
+        st.write("- **mouse:** you might be controlling your mouse slower than normal")
     if item3 != mainhand:
-        st.write("- **notebook:** YOUR REACTION HERE")
+        st.write("- **notebook:** that's just a big pain")
     if item4 != mainhand:
-        st.write("- **mug:** YOUR REACTION HERE")
+        st.write("- **mug:** make sure you don't spill anything")
 
     if comfort == 100:
-        st.success("YOUR 100% COMFORT MESSAGE HERE")
+        st.success("your desk setup is perfect to accommodate your dominant hand!")
     elif comfort == 0:
-        st.error("YOUR 0% COMFORT MESSAGE HERE")
+        st.error("you might need to change things around to accomodate your dominant hand...")
 
     st.divider()
     col1, col2 = st.columns(2)
