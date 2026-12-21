@@ -6,7 +6,7 @@
     <title>Lefties vs. Righties</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+      href="https://jsdelivr.net"
     />
     <style>
       body {
@@ -26,6 +26,7 @@
     </style>
   </head>
   <body>
+    <audio id="bgm" src="./positivelofi.mp3" loop></audio>
     <div id="loading">
       <h2>👍 Loading Lefties vs. Righties...</h2>
       <p>Starting Python in your browser (takes ~5–10 seconds on first load)</p>
@@ -33,20 +34,43 @@
     <div id="root"></div>
 
     <script type="module">
-      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+      import { mount } from "https://jsdelivr.net";
 
-      mount(
-        {
-          entrypoint: "main.py",
-          files: {
-            "main.py": { url: "./main.py" },
-            "positivelofi.mp3": { url: "./positivelofi.mp3" },
-          },
+      // Play background audio on first click
+      document.addEventListener(
+        "click",
+        () => {
+          const audio = document.getElementById("bgm");
+          if (audio && audio.paused) audio.play().catch(() => {});
         },
-        document.getElementById("root")
+        { once: true }
       );
 
-      // Hide loading message once Streamlit renders
+      async function startApp() {
+        let mp3Data;
+        try {
+          const res = await fetch("./positivelofi.mp3");
+          if (!res.ok) throw new Error("MP3 not at root");
+          mp3Data = new Uint8Array(await res.arrayBuffer());
+        } catch (e) {
+          // Fallback empty bytes so st.audio() in main.py never crashes
+          mp3Data = new Uint8Array([]);
+        }
+
+        mount(
+          {
+            entrypoint: "main.py",
+            files: {
+              "main.py": { url: "./main.py" },
+              "positivelofi.mp3": mp3Data,
+            },
+          },
+          document.getElementById("root")
+        );
+      }
+
+      startApp();
+
       const observer = new MutationObserver(() => {
         if (document.getElementById("root").innerHTML.trim() !== "") {
           document.getElementById("loading").style.display = "none";
