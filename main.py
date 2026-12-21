@@ -6,7 +6,6 @@ st.set_page_config(page_title="lefties vs. righties explorable",page_icon="👍"
 
 st.markdown("""
 <style>
-@import url('https://googleapis.com');
 .stApp { background-color: #4a2c5a; color: #f3e6f8; font-family: 'Fredoka', sans-serif; }
 </style>
 """, unsafe_allow_html=True)
