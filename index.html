@@ -22,6 +22,7 @@
         justify-content: center;
         height: 100vh;
         text-align: center;
+        padding: 20px;
       }
     </style>
   </head>
@@ -36,7 +37,7 @@
     <script type="module">
       import { mount } from "https://jsdelivr.net";
 
-      // Play background audio on first click
+      // Play background audio when user clicks anywhere
       document.addEventListener(
         "click",
         () => {
@@ -47,14 +48,14 @@
       );
 
       async function startApp() {
-        let mp3Data;
+        let mp3Bytes;
         try {
           const res = await fetch("./positivelofi.mp3");
-          if (!res.ok) throw new Error("MP3 not at root");
-          mp3Data = new Uint8Array(await res.arrayBuffer());
+          if (!res.ok) throw new Error("MP3 not found");
+          mp3Bytes = new Uint8Array(await res.arrayBuffer());
         } catch (e) {
-          // Fallback empty bytes so st.audio() in main.py never crashes
-          mp3Data = new Uint8Array([]);
+          // Fallback silent MP3 bytes so st.audio() in main.py never crashes
+          mp3Bytes = new Uint8Array([0xff, 0xfb, 0x90, 0x00, 0x00, 0x00, 0x00, 0x00]);
         }
 
         mount(
@@ -62,7 +63,7 @@
             entrypoint: "main.py",
             files: {
               "main.py": { url: "./main.py" },
-              "positivelofi.mp3": mp3Data,
+              "positivelofi.mp3": { data: mp3Bytes },
             },
           },
           document.getElementById("root")
@@ -71,6 +72,7 @@
 
       startApp();
 
+      // Hide the purple loading screen once Streamlit renders
       const observer = new MutationObserver(() => {
         if (document.getElementById("root").innerHTML.trim() !== "") {
           document.getElementById("loading").style.display = "none";
