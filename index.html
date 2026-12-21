@@ -1,32 +1,59 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lefties vs. Righties</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        background-color: #4a2c5a;
+        color: #f3e6f8;
+        font-family: sans-serif;
+      }
+      #loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
-    <audio id="bgm" src="positivelofi.mp3" loop></audio>
-    <streamlit-app src="./main.py"></streamlit-app>
+    <div id="loading">
+      <h2>👍 Loading Lefties vs. Righties...</h2>
+      <p>Starting Python in your browser (takes ~5–10 seconds on first load)</p>
+    </div>
+    <div id="root"></div>
 
-    <script>
-      document.addEventListener("click", () => {
-        const audio = document.getElementById("bgm");
-        if (audio && audio.paused) audio.play().catch(() => {});
-      }, { once: true });
+    <script type="module">
+      import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
 
-      const sub = ["c", "d", "n"].join("");
-      const pkg = "https://" + sub + ".jsdelivr.net/npm/@stlite/browser@1.14.0/build/";
+      mount(
+        {
+          entrypoint: "main.py",
+          files: {
+            "main.py": { url: "./main.py" },
+            "positivelofi.mp3": { url: "./positivelofi.mp3" },
+          },
+        },
+        document.getElementById("root")
+      );
 
-      const css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = pkg + "stlite.css";
-      document.head.appendChild(css);
-
-      const script = document.createElement("script");
-      script.type = "module";
-      script.src = pkg + "stlite.js";
-      document.body.appendChild(script);
+      // Hide loading message once Streamlit renders
+      const observer = new MutationObserver(() => {
+        if (document.getElementById("root").innerHTML.trim() !== "") {
+          document.getElementById("loading").style.display = "none";
+          observer.disconnect();
+        }
+      });
+      observer.observe(document.getElementById("root"), { childList: true });
     </script>
   </body>
 </html>
