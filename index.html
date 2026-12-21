@@ -4,41 +4,40 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lefties vs. Righties</title>
-    <link
-      rel="stylesheet"
-      href="https://jsdelivr.net"
-    />
   </head>
   <body>
     <audio id="bgm" src="positivelofi.mp3" loop></audio>
-    <script>
-      document.addEventListener("click", function () {
-        const audio = document.getElementById("bgm");
-        if (audio && audio.paused) {
-          audio.play().catch(() => {});
-        }
-      }, { once: true });
-    </script>
-
     <div id="root"></div>
 
-    <script src="https://jsdelivr.net"></script>
     <script>
-      stlite.mount(
-        {
-          requirements: [],
-          entrypoint: "main.py",
-          files: {
-            "main.py": {
-              url: "./main.py",
-            },
-            "positivelofi.mp3": {
-              url: "./positivelofi.mp3",
+      document.addEventListener("click", () => {
+        const audio = document.getElementById("bgm");
+        if (audio && audio.paused) audio.play().catch(() => {});
+      }, { once: true });
+
+      const base = "https://" + "cdn.jsdelivr.net/npm/" + "@stlite/mountable@0.75.0/build/";
+
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = base + "stlite.css";
+      document.head.appendChild(css);
+
+      const script = document.createElement("script");
+      script.src = base + "stlite.js";
+      script.onload = () => {
+        stlite.mount(
+          {
+            requirements: [],
+            entrypoint: "main.py",
+            files: {
+              "main.py": { url: "./main.py" },
+              "positivelofi.mp3": { url: "./positivelofi.mp3" },
             },
           },
-        },
-        document.getElementById("root")
-      );
+          document.getElementById("root")
+        );
+      };
+      document.body.appendChild(script);
     </script>
   </body>
 </html>
