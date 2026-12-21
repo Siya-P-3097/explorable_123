@@ -7,37 +7,37 @@
   </head>
   <body>
     <audio id="bgm" src="positivelofi.mp3" loop></audio>
-    <div id="root"></div>
+    <div id="root" style="text-align:center; padding-top:100px; font-family:sans-serif; color:#4a2c5a;">
+      <h2>loading lefties vs. righties... ✨</h2>
+      <p>(takes ~10 seconds to start up in your browser)</p>
+    </div>
 
     <script>
       document.addEventListener("click", () => {
         const audio = document.getElementById("bgm");
         if (audio && audio.paused) audio.play().catch(() => {});
       }, { once: true });
+    </script>
 
-      const base = "https://" + "cdn.jsdelivr.net/npm/" + "@stlite/mountable@0.75.0/build/";
-
+    <script type="module">
+      const pkg = "https://" + "cdn.jsdelivr.net/npm/@stlite/browser@0.75.0/build/";
       const css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = base + "stlite.css";
+      css.href = pkg + "stlite.css";
       document.head.appendChild(css);
 
-      const script = document.createElement("script");
-      script.src = base + "stlite.js";
-      script.onload = () => {
-        stlite.mount(
-          {
-            requirements: [],
-            entrypoint: "main.py",
-            files: {
-              "main.py": { url: "./main.py" },
-              "positivelofi.mp3": { url: "./positivelofi.mp3" },
-            },
+      const { mount } = await import(pkg + "stlite.js");
+      mount(
+        {
+          requirements: [],
+          entrypoint: "main.py",
+          files: {
+            "main.py": { url: "./main.py" },
+            "positivelofi.mp3": { url: "./positivelofi.mp3" },
           },
-          document.getElementById("root")
-        );
-      };
-      document.body.appendChild(script);
+        },
+        document.getElementById("root")
+      );
     </script>
   </body>
 </html>
