@@ -26,7 +26,7 @@
     <audio id="bgm" src="./positivelofi.mp3" loop></audio>
     <div id="loading">
       <h2>👍 Loading Lefties vs. Righties...</h2>
-      <p id="status">Step 1/3: Downloading Python runtime...</p>
+      <p id="status">Step 1/3: Downloading your Python code...</p>
     </div>
     <div id="root"></div>
 
@@ -36,6 +36,13 @@
       const root = document.getElementById("root");
 
       try {
+        const res = await fetch("./main.py?v=" + Date.now());
+        if (!res.ok) {
+          throw new Error("Could not find main.py (HTTP " + res.status + ")");
+        }
+        const pyCode = await res.text();
+
+        status.textContent = "Step 2/3: Loading Stlite...";
         const base =
           "https://" +
           ["c", "d", "n"].join("") +
@@ -46,7 +53,16 @@
         css.href = base + "stlite.css";
         document.head.appendChild(css);
 
-        const { mount } = await import(base + "stlite.js");
+        // Create <streamlit-app> with a safe <script type="text/plain"> child BEFORE loading stlite.js
+        const appEl = document.createElement("streamlit-app");
+        const codeScript = document.createElement("script");
+        codeScript.type = "text/plain";
+        codeScript.textContent = pyCode;
+        appEl.appendChild(codeScript);
+        root.appendChild(appEl);
+
+        status.textContent = "Step 3/3: Starting Python in browser...";
+        await import(base + "stlite.js");
 
         document.addEventListener(
           "click",
@@ -57,38 +73,16 @@
           { once: true }
         );
 
-        status.textContent = "Step 2/3: Fetching your Python code...";
-        const res = await fetch("./main.py?v=" + Date.now());
-        if (!res.ok) {
-          throw new Error("Could not find main.py (HTTP " + res.status + ")");
-        }
-        const pyCode = await res.text();
-
-        status.textContent = "Step 3/3: Booting Streamlit...";
-        mount(
-          {
-            entrypoint: "main.py",
-            files: {
-              "main.py": pyCode,
-            },
-          },
-          root
-        );
-
-        const hideLoading = () => {
-          loading.style.display = "none";
-        };
-
-        const observer = new MutationObserver(() => {
-          if (root.innerHTML.trim() !== "") {
-            hideLoading();
-            observer.disconnect();
+        const timer = setInterval(() => {
+          if (appEl.shadowRoot || appEl.querySelector("iframe") || root.innerText.length > 20) {
+            loading.style.display = "none";
+            clearInterval(timer);
           }
-        });
-        observer.observe(root, { childList: true, subtree: true });
+        }, 500);
 
-        // Safety fallback: hide loading screen after 15s even if observer misses it
-        setTimeout(hideLoading, 15000);
+        setTimeout(() => {
+          loading.style.display = "none";
+        }, 12000);
       } catch (err) {
         status.innerHTML = "<strong>Error:</strong> " + err.message;
       }
