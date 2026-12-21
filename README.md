@@ -12,3 +12,5 @@ pyton streamlit
 
 ## Credits
 - Background audio (`positivelofi.mp3`): Royalty-free lo-fi track
+
+i used ai to debug a bunch because there were many errors that stopped it from working so i hope thats ok
