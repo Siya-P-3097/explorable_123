@@ -85,7 +85,7 @@ elif st.session_state.stage == 3:
     if "clicks" not in st.session_state:
         st.session_state.clicks = 0
 
-    # squeeze buttons to the far edge to simulate awkward reach
+   
     spacer, tight_col = st.columns([4, 1])
     with tight_col:
         if st.button("✨", key="decoy1"):
@@ -138,7 +138,7 @@ elif st.session_state.stage == 4:
         st.progress(leftywins / 100)
 
         if lefty <= 15:
-            st.success("because lefties are rare, righties aren't ready for their angles—lefties dominate!")
+            st.success("because lefties are rare, righties aren't ready for their angles, lefties dominate!")
         elif lefty >= 45:
             st.info("now that lefties are common, everyone is used to playing them so it's basically a 50/50 toss-up.")
         else:
@@ -161,11 +161,22 @@ elif st.session_state.stage == 5:
     st.subheader("left hand vs. right hand speed test")
     st.write("even if you're cross dominant, one hand usually has better control on a mouse or trackpad. test both hands by clicking the target 8 times as fast as you can.")
 
-    for key, default in [("r_count", 0), ("r_start", 0.0), ("r_time", None),
-                         ("l_count", 0), ("l_start", 0.0), ("l_time", None),
-                         ("target_pos", 1)]:
-        if key not in st.session_state:
-            st.session_state[key] = default
+    if "r_count" not in st.session_state:
+    st.session_state.r_count = 0
+if "r_start" not in st.session_state:
+    st.session_state.r_start = 0.0
+if "r_time" not in st.session_state:
+    st.session_state.r_time = None
+
+if "l_count" not in st.session_state:
+    st.session_state.l_count = 0
+if "l_start" not in st.session_state:
+    st.session_state.l_start = 0.0
+if "l_time" not in st.session_state:
+    st.session_state.l_time = None
+
+if "target_pos" not in st.session_state:
+    st.session_state.target_pos = 1
 
     test_hand = st.radio("which hand are you testing right now:", ["right hand", "left hand"], horizontal=True)
     st.divider()
@@ -214,12 +225,67 @@ elif st.session_state.stage == 5:
             st.session_state.stage = 4
             st.rerun()
     with col2:
-        if st.button("finish-->✨"):
+        if st.button("next-->✨"):
             st.session_state.stage = 6
             st.rerun()
 
-# stage 6 (ending summary)
+#stage 6
+# stage 6
 elif st.session_state.stage == 6:
+    st.subheader("build your desk setup")
+    st.write("pick which version of each item you use every day and see how comfortable your setup actually is")
+
+    # see which hand they mostly use from stage 2
+    if st.session_state.get("left_pct", 0) > 50:
+        mainhand = "lefty"
+    else:
+        mainhand = "righty"
+
+    st.write(f"testing setup for a **{mainhand}** user:")
+
+    item1 = st.radio("scissors:", ["righty", "lefty"], horizontal=True)
+    item2 = st.radio("computer mouse:", ["righty", "lefty"], horizontal=True)
+    item3 = st.radio("spiral notebook:", ["righty", "lefty"], horizontal=True)
+    item4 = st.radio("measuring cup / mug:", ["righty", "lefty"], horizontal=True)
+
+    items = [item1, item2, item3, item4]
+    matches = items.count(main_hand)
+    comfort = matches * 25
+    st.session_state.setup_comfort = comfort
+
+    st.divider()
+    st.write(f"setup comfort score: {comfort}%")
+    st.progress(comfort / 100)
+
+    # react to specific mismatches in your own words!
+    if item1 != main_hand:
+        st.write("- **scissors:** YOUR REACTION HERE")
+    if item2 != main_hand:
+        st.write("- **mouse:** YOUR REACTION HERE")
+    if item3 != main_hand:
+        st.write("- **notebook:** YOUR REACTION HERE")
+    if item4 != main_hand:
+        st.write("- **mug:** YOUR REACTION HERE")
+
+    if comfort == 100:
+        st.success("YOUR 100% COMFORT MESSAGE HERE")
+    elif comfort == 0:
+        st.error("YOUR 0% COMFORT MESSAGE HERE")
+
+    st.divider()
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("⬅️ back"):
+            st.session_state.stage = 5
+            st.rerun()
+    with col2:
+        if st.button("finish-->✨"):
+            st.session_state.stage = 7
+            st.rerun()
+
+    
+# stage 7 (ending summary)
+elif st.session_state.stage == 7:
     st.subheader("your results summary")
     st.write("here is everything you tested:")
 
@@ -240,7 +306,7 @@ elif st.session_state.stage == 6:
     col1, col2 = st.columns(2)
     with col1:
         if st.button("⬅️ back"):
-            st.session_state.stage = 5
+            st.session_state.stage = 6
             st.rerun()
     with col2:
         if st.button("restart 🔄"):
