@@ -226,16 +226,16 @@ elif st.session_state.stage == 6:
     st.write("pick which version of each item you use every day and see how comfortable your setup actually is")
 
     if st.session_state.get("left_pct", 0) > 50:
-        mainhand = "left handed"
+        mainhand = "left hand"
     else:
-        mainhand = "right handed"
+        mainhand = "right hand"
 
     st.write(f"testing setup for a **{mainhand}** user:")
 
-    item1 = st.radio("scissors:", ["right", "left"], horizontal=True)
-    item2 = st.radio("computer mouse:", ["right", "left"], horizontal=True)
-    item3 = st.radio("spiral notebook:", ["right", "left"], horizontal=True)
-    item4 = st.radio("measuring cup / mug:", ["right", "left"], horizontal=True)
+    item1 = st.radio("scissors:", ["right hand", "left hand"], horizontal=True)
+    item2 = st.radio("computer mouse:", ["right hand", "left hand"], horizontal=True)
+    item3 = st.radio("spiral notebook:", ["right hand", "left hand"], horizontal=True)
+    item4 = st.radio("measuring cup / mug:", ["right hand", "left hand"], horizontal=True)
 
     items = [item1, item2, item3, item4]
     matches = items.count(mainhand)
