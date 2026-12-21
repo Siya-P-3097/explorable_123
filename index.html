@@ -7,39 +7,26 @@
   </head>
   <body>
     <audio id="bgm" src="positivelofi.mp3" loop></audio>
-    <div id="root" style="text-align:center; padding-top:100px; font-family:sans-serif; color:#4a2c5a;">
-      <h2>loading lefties vs. righties... ✨</h2>
-      <p>(takes ~10 seconds to start up in your browser)</p>
-    </div>
+    <streamlit-app src="./main.py"></streamlit-app>
 
     <script>
       document.addEventListener("click", () => {
         const audio = document.getElementById("bgm");
         if (audio && audio.paused) audio.play().catch(() => {});
       }, { once: true });
-    </script>
 
-    <script type="module">
       const sub = ["c", "d", "n"].join("");
-      const pkg = "https://" + sub + ".jsdelivr.net/npm/@stlite/browser@0.75.0/build/";
+      const pkg = "https://" + sub + ".jsdelivr.net/npm/@stlite/browser@0.85.1/build/";
 
       const css = document.createElement("link");
       css.rel = "stylesheet";
       css.href = pkg + "stlite.css";
       document.head.appendChild(css);
 
-      const { mount } = await import(pkg + "stlite.js");
-      mount(
-        {
-          requirements: [],
-          entrypoint: "main.py",
-          files: {
-            "main.py": { url: "./main.py" },
-            "positivelofi.mp3": { url: "./positivelofi.mp3" },
-          },
-        },
-        document.getElementById("root")
-      );
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = pkg + "stlite.js";
+      document.body.appendChild(script);
     </script>
   </body>
 </html>
