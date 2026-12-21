@@ -240,7 +240,7 @@ elif st.session_state.stage == 6:
     item4 = st.radio("measuring cup / mug:", ["righty", "lefty"], horizontal=True)
 
     items = [item1, item2, item3, item4]
-    matches = items.count(main_hand)
+    matches = items.count(mainhand)
     comfort = matches * 25
     st.session_state.setup_comfort = comfort
 
@@ -248,14 +248,14 @@ elif st.session_state.stage == 6:
     st.write(f"setup comfort score: {comfort}%")
     st.progress(comfort / 100)
 
-    # react to specific mismatches in your own words!
-    if item1 != main_hand:
+
+    if item1 != mainhand:
         st.write("- **scissors:** YOUR REACTION HERE")
-    if item2 != main_hand:
+    if item2 != mainhand:
         st.write("- **mouse:** YOUR REACTION HERE")
-    if item3 != main_hand:
+    if item3 != mainhand:
         st.write("- **notebook:** YOUR REACTION HERE")
-    if item4 != main_hand:
+    if item4 != mainhand:
         st.write("- **mug:** YOUR REACTION HERE")
 
     if comfort == 100:
