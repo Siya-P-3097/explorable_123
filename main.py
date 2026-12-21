@@ -3,8 +3,6 @@ import random
 import time
 
 st.set_page_config(page_title="lefties vs. righties explorable",page_icon="👍")
-#audio
-st.audio("positivelofi.mp3", loop=True, autoplay=True)
 
 st.markdown("""
 <style>
