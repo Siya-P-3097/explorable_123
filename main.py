@@ -46,6 +46,8 @@ elif st.session_state.stage == 2:
     right_count = answers.count("right")
     right_pct = int((right_count / 5) * 100)
     left_pct = 100 - right_pct
+    st.session_state.right_pct = right_pct
+    st.session_state.left_pct = left_pct
 
     st.divider()
     st.write(f"your split: {left_pct}% left / {right_pct}% right")
