@@ -11,6 +11,6 @@ pyton streamlit
 2. Run the app: `streamlit run main.py`
 
 ## Credits
-- Background audio (`positivelofi.mp3`): Royalty-free lo-fi track
+- Background audio (`positivelofi.mp3`): Royalty-free lo-fi track, pixabay, ZephiraMusic
 
 i used ai to debug a bunch because there were many errors that stopped it from working so i hope thats ok
